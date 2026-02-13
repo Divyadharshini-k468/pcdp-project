@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Logged in Home View -->
+<div class="row">
+    <div class="col-md-8">
+        <div class="card bg-primary text-white border-0"
+            style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+            <div class="card-body p-5">
+                <h2 class="text-white">Welcome back, {{ current_user.username }}!</h2>
+                <p class="lead opacity-75">You are logged in as a <strong>{{ current_user.role | capitalize }}</strong>.
+                </p>
+                <div class="mt-4">
+                    {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-light text-primary">Go to Dashboard</a>
+                    {% elif current_user.role == 'teacher' %}
+                    <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-light text-primary">Go to Dashboard</a>
+                    {% else %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light text-primary">Go to Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5>Quick Actions</h5>
+                <div class="d-grid gap-2 mt-3">
+                    {% if current_user.role == 'student' %}
+                    <a href="{{ url_for('student_suggestions') }}" class="btn btn-outline text-start"><i
+                            class="fa-solid fa-robot me-2"></i> Ask AI Assistant</a>
+                    <a href="{{ url_for('student_marks') }}" class="btn btn-outline text-start"><i
+                            class="fa-solid fa-marker me-2"></i> Update Marks</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger text-start"><i
+                            class="fa-solid fa-power-off me-2"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block public_content %}
+<!-- Public Landing Logic is handled by redirect in app routes usually, but if hit directly: -->
+<script>window.location.href = "{{ url_for('login') }}";</script>
+{% endblock %}

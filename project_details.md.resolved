@@ -1,0 +1,123 @@
+# Student Career & Group Selection System - Project Details
+
+Use the following content to fill out your project portal.
+
+## 1. Tech Stack & Architecture
+
+**Technology Stack:**
+*   **Frontend:** HTML5, CSS3 (Custom Premium Design), Bootstrap 5 (Grid System), FontAwesome (Icons).
+*   **Backend:** Python 3.x, Flask (Microframework).
+*   **Database:** SQLite (Relational DB), SQLAlchemy (ORM).
+*   **AI Integration:** OpenRouter API (Mistral 7B) for personalized career guidance.
+*   **Authentication:** Flask-Login (Session management).
+
+**System Architecture:**
+The application follows the **Model-View-Controller (MVC)** architectural pattern:
+*   **Model (Data Layer):** [models.py](file:///Users/pratheepselvam/Downloads/divya-new-project/models.py) defines the database schema using SQLAlchemy classes (`User`, `Student`, `Marks`, etc.).
+*   **View (Presentation Layer):** `templates/` folder contains Jinja2 HTML templates for the UI. `static/css` handles styling.
+*   **Controller (Logic Layer):** [app.py](file:///Users/pratheepselvam/Downloads/divya-new-project/app.py) handles routing, business logic, AI API calls, and interaction between Models and Views.
+
+**Flow Diagram Description:**
+[User (Browser)] <-> [Flask Routes (app.py)] <-> [Controller Logic] <-> [SQLAlchemy ORM] <-> [SQLite Database]
+                                      ^
+                                      |
+                                  [AI Service (OpenRouter)]
+
+---
+
+## 2. DB Schema & Entity Design
+
+**Entities:**
+
+1.  **User**
+    *   `id` (Integer, PK): Unique ID.
+    *   `username` (String): Unique username for login.
+    *   `email` (String): Unique email.
+    *   `password` (String): Hashed password.
+    *   `role` (String): 'student', 'teacher', or 'admin'.
+
+2.  **Student**
+    *   `id` (Integer, PK): Unique Student ID.
+    *   `user_id` (Integer, FK -> User.id): Link to User account.
+    *   `name` (String): Full name.
+    *   `standard` (String): '10th', '11th', '12th'.
+    *   `section` (String): Class section (e.g., 'A').
+    *   `roll_number` (String): Unique roll number.
+    *   `gender` (String): 'Male', 'Female', 'Other'.
+
+3.  **Marks**
+    *   `id` (Integer, PK): Unique Record ID.
+    *   `student_id` (Integer, FK -> Student.id): Link to Student.
+    *   `subject` (String): Subject name (e.g., 'Maths').
+    *   `marks_obtained` (Float): Score achieved.
+    *   `max_marks` (Float): Total marks (default 100).
+
+4.  **Teacher**
+    *   `id` (Integer, PK): Teacher ID.
+    *   `user_id` (Integer, FK -> User.id): Link to User account.
+    *   `name` (String): Teacher's name.
+
+**Relationships:**
+*   **One-to-One:** User <-> Student (A user account maps to one student profile).
+*   **One-to-Many:** Student <-> Marks (One student has multiple subject marks).
+
+---
+
+## 3. UI/UX Wireframes & Theme
+
+**Theme & Design Choices:**
+*   **Design Style:** **Modern Dashboard UI** with a **Sidebar Navigation** layout.
+*   **Color Palette:**
+    *   **Primary:** Indigo (`#4f46e5`) - Represents trust and intelligence.
+    *   **Secondary:** Emerald (`#10b981`) - Used for success states and growth metrics.
+    *   **Background:** Slate Gray (`#f1f5f9`) - Clean, distraction-free background.
+    *   **Card Surface:** Pure White (`#ffffff`) with soft drop shadows (`box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1)`).
+*   **Typography:**
+    *   **Headings:** 'Outfit' (Modern, geometric sans-serif).
+    *   **Body:** 'Inter' (Clean, highly readable sans-serif).
+
+**User Journey (Student):**
+1.  **Login:** Split-screen layout with visual motivation.
+2.  **Dashboard:** KPI Cards (Standard, Avg Score) -> Overview Charts.
+3.  **Action:** Sidebar -> "Marks Entry" -> Form Input.
+4.  **Result:** Sidebar -> "AI Suggestions" -> View detailed AI report card.
+
+---
+
+## 4. Project Boilerplate Setup
+
+**Folder Structure:**
+```
+/project_root
+├── backend/            # Backend Logic
+│   ├── app.py          # Main application entry point
+│   ├── config.py       # Configuration
+│   ├── models.py       # Database Models
+│   └── extensions.py   # Extensions setup
+├── frontend/           # Frontend Assets
+│   ├── static/         # CSS, JS, Images
+│   └── templates/      # HTML Templates
+├── requirements.txt    # Python Dependencies
+└── venv/               # Virtual Environment
+```
+
+**Setup Instructions:**
+1.  **Clone Repository:** `git clone <repo_url>`
+2.  **Virtual Env:** `python -m venv venv` then `source venv/bin/activate`
+3.  **Install Deps:** `pip install -r requirements.txt`
+4.  **Navigate to Backend:** `cd backend`
+5.  **Init DB:** `flask init-db`
+6.  **Run:** `python app.py`
+
+---
+
+## 5. GitHub Workflow & Documentation
+
+**Branching Strategy:**
+*   `main`: Stable, production-ready code.
+*   `feature/ui-overhaul`: Development branch for the new sidebar design.
+*   `feature/ai-integration`: Development branch for OpenRouter API integration.
+
+**Documentation:**
+*   **README.md:** Contains project overview, installation steps, and usage guide.
+*   **Commit History:** Clean, atomic commits describing features added (e.g., "Added AI suggestions logic", "Refactored UI to sidebar layout").

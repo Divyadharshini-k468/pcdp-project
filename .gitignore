@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+instance/
+backend/instance/
+site.db
+backend/site.db
+.flaskenv
+.env

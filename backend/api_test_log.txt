@@ -1,0 +1,45 @@
+HTTP/2 200 
+date: Thu, 12 Feb 2026 18:07:14 GMT
+content-type: application/json
+access-control-allow-origin: *
+permissions-policy: payment=(self "https://checkout.stripe.com" "https://connect-js.stripe.com" "https://js.stripe.com" "https://*.js.stripe.com" "https://hooks.stripe.com")
+referrer-policy: no-referrer, strict-origin-when-cross-origin
+x-content-type-options: nosniff
+server: cloudflare
+cf-ray: 9cce0620f84da902-MAA
+
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+
+         
+{"id":"gen-1770919629-ovUTDhjp2LrQzL0pZC71","provider":"OpenAI","model":"openai/gpt-5-nano","object":"chat.completion","created":1770919633,"choices":[{"logprobs":null,"finish_reason":"stop","native_finish_reason":"completed","index":0,"message":{"role":"assistant","content":"Hello! Nice to meet you. How can I help today? I can answer questions, explain topics, help with writing or coding, brainstorm ideas, plan a project, or just chat. If you have something in mind, tell me and we’ll get started.","refusal":null,"reasoning":"**Responding to greetings**\n\nI see the user is just saying \"Hello!\" which means a polite response is in order. I should acknowledge the greeting and ask how I can help. This might be a chance for the user to start a conversation, so I want to keep it friendly. I could offer a range of topics, like information, tasks, brainstorming, or coding assistance. \n\nI'll craft a response like, \"Hi there! Nice to meet you. How can I help today?\"**Proposing conversation starters**\n\nI want to invite the user to share a topic or task they’re interested in, or suggest a fun quiz or trivia question. It’s a great way to start a conversation! I should keep it brief and engaging, perhaps saying something like, \"Would you like to hear a fun fact, get a summary of a topic, or draft an email?\" \n\nI can also mention my ability to analyze images if they have one, saying, \"If you have an image, feel free to share, and I can help with that too!\"","reasoning_details":[{"format":"openai-responses-v1","index":0,"type":"reasoning.summary","summary":"**Responding to greetings**\n\nI see the user is just saying \"Hello!\" which means a polite response is in order. I should acknowledge the greeting and ask how I can help. This might be a chance for the user to start a conversation, so I want to keep it friendly. I could offer a range of topics, like information, tasks, brainstorming, or coding assistance. \n\nI'll craft a response like, \"Hi there! Nice to meet you. How can I help today?\"**Proposing conversation starters**\n\nI want to invite the user to share a topic or task they’re interested in, or suggest a fun quiz or trivia question. It’s a great way to start a conversation! I should keep it brief and engaging, perhaps saying something like, \"Would you like to hear a fun fact, get a summary of a topic, or draft an email?\" \n\nI can also mention my ability to analyze images if they have one, saying, \"If you have an image, feel free to share, and I can help with that too!\""},{"id":"rs_01693d57a361ecac01698e16d28cc08193beb2245f7e12413f","format":"openai-responses-v1","index":0,"type":"reasoning.encrypted","data":"gAAAAABpjhbYyK_c_7ov67ur6KYBl9VsqOfmG-caGDD19xXe5Zu7fskY1AUjJOj6uMq0oDLrbRR07l-YPsdm0Hvy9K-7KYEF0O_xnnW3mW8U3dNLPUPhiUcILuSLNAWeKIgYfXHCz489bRm992mG7T39NIpQcA9iYCsC8ieWxZjFu23ShOQA3PF4noNgkI5ZxviLuXzlPIAx22W02NAblJjbhw8hDNWcYkkC1ZdzxFpwkHpMC4H7sigIz6FN6nGnpqOXFmuRc48U5X3OUKpAis4OgwMj_M6cp23fGjb_Sipa7ZMwX8gRr4jmWsyfcycISEQu6dFLXRyF7t2hezwhFIRWWwuksnu4xTPmzDUBlorhBCf9N5PP-wfYeH1mVFWhnClRP_6PfqxG6T2YDbofBELvbhXOSbQ1kMj7Wsf7jqNTRY6m2-Tjz05_PfbZHPKTZVpw3gZsJVc3e1TGh_OR4oBC6R-6Kk_WSnlXmAmqhYcD3KcWNnBxRLYZmy_FDqnL0WYvxv5n_C6MhwhtI_etT2Usr5lpRTML2WAjY4QdYFulB_pdzXIL-9qoso7ayVc-QVBPlpMYir6CuloUTytJfBREywohRyQTZy0lMeTiZOt0c0zPR_ChwxjQdgZrgF7tpWSyDaecGcwAOOpC2BMnJEmb1AoVrjGWO5qcR_zeJF9lKGPm2OBJH27QAsYEjcrcn5axzOChBNMiTVrTCUtG7Q85n6zIJ_yFywMvU-QC4ebfQ6-IDNGG5s3AdHBztc4IEugXeSXckkFPMVNQrLpX0D0EP1T7n9gHZzK1pKRRrBY6bKrYEsdIS3jlDA1zrqsQxXR28-PjLNe61AH5vIC9u6eeUakZUXtyou3DIMwYHIVctmOqgnEktShr7nyxFC0-w2jQJOHCjdgsMM-8ud_65fyz9iyyU0HmH0CCeSwVr9l5ukz2yH4hIyzbHZvyDsHnJPHyJmzVI8_gP6mOSIgMxLs2a3zZeTLHjqQJ2tF59Nu0s-nLK4i7yweYxRL68lRRrNgCU2FJJrXUr3q3c4--YRryh34Mg7Crpmf-jLhST29zTcnAzg6fDqMEzEUJGVn5_40tVbA1o4lNEEKCnePGLskFO340v8DMcucx2ZP15S7I3FkIFMO_1k38UjA9vDOqrMbSWBSs8-s3yOeJi1SAAz7Xv0jLX0LUwcPlz_1wUnqa4o-NDwOYXWv2buX2ixksKTV85kTwmYs3HN_CbK5Q-cDUf8Hyl9rL7H6vrNgMHj9fAYBCweqGL0-7Bh-UuaI03t4CUyc4lB0plHAfNYaFwRfHiDU0gqykUY9tWOOmZiXqJhYrHLlOhJrz0kHoNuGDu50WcdwZm4h0cQhUhb71Zn67O9y6WurNW6TH1eA_Fq5U8URprZug1XoZdgenDKkm9oEACwXmKzXN4O3NFoCOxFCG_0qui7LEa2CGgmoEGR_ucihD13HWADYB2Q9H_6WWIPs5AABUKwEGEv1smqmWIh-qZsgwiRU7F7lxczbUzMqTbIODllLTkR8Uu07THu5mIs0mg8RrXR1rzY2w5s_NqwVMmdhPraNUGDskJiUWAduPfT089A0xicghOfCy8jd7jznlO2Z7r5VqQKs0vBYXHiNmNht8x5IIFRzwsAvaYazfLLMaZDFOuWA9sJgeGRDKDYN3Yi5fu5Ybhgg-A__VqvYws3G2YxJmu9gHeUjXH-rEMFNfmDLS_5U98vyenj4RhXsRNCAas3LbcJJ_udgVP5QJtiCiIBvSINSTKkYTnQ9BZhhj9DU3zzIZY2JmRzk-As49YJvJPlUm5W8IbCybRUwjc0D92aLo_8FXrTcRhznTvzpwG62qkfE5qhTjrskj34eAPrBqTduf3W7a1zBWXf2wUqgTPg3za2rhwU64crDwqFF5KCZXPLIsj77IK7qxotbdhHVZTgaKS5brOEcFRcWPKgAyH1BRXIxZK6DadUNCXSKPWrVgp6K8vbi4SSN2RQcc1Mh10At7F4ACOr1b47JssthO_bLSsgZurd1vPvjDRL7h6Zdy1JRWxXCQ9kLpAfKOTkN1pIOTLw134OynIH2mqY03mWYIwb49LjQhgvZWbGDU9TsQ8lJJPjf6_XaEqxUFkeIzdHJu0Lwped3H7ab_sbIpRpNwISZjmp9x3G4uheZ09q5YN7upsq2NXKN8DabUd15uhenmdAh3NsenrbKPUVBbSGa6fjVu7eyqoyfB33hupE9gDnVyEMD6pRaMJFhWNM2aF-ODIhuBX8m_JxQmA4mAgoiAuKBTOl-7FB0AqCbM-R2hZQRZEarESwDjGekQgi5quJ2W_3IjehuLL-3iy63emVbNviW4sEhltWTsDywzxjcLAH7EwJ4COBVmHqZSJYsqcML0NlPWXncLughsif8n2mig5QH9qvOYd5NF7bpbUZlPOcSZd08jf4a1Eo3N73Zg3sGyE5cEiqy6n4_ebQ89-_gYnIA8t8s88W3uYvTvJuDjpHrYcNRGHfCMsm2c9h1vXAD_QWv8vSRjsa99nxF-pbGe1kVYa2d9wuplUu2-96kMvTb3od-TJ9S4NdGeA7U5-2gyDf2vk3kbTPekmWIcgYcEYVwhE-0kWdQrAqcRXhEcwF5UoOL6UwvBWuoSasq8mjQaCukohWe9v6vwd0pCnkAO7IGgPKVuSW-NrfpLjqP3hqvHi33RMZm6Orw9bT6yJXZqikJJeb7gzAtIy9hm36lMdAw7t8gJQU914S6ZKaD1c0HTuIbzJmqqRHRA7L_Hsq8WoTKJqrvnlswTQUaW1g1m8A=="}]}}],"usage":{"prompt_tokens":8,"completion_tokens":376,"total_tokens":384,"cost":0.000149292,"is_byok":false,"prompt_tokens_details":{"cached_tokens":0},"cost_details":{"upstream_inference_cost":0.0001508,"upstream_inference_prompt_cost":4e-7,"upstream_inference_completions_cost":0.0001504},"completion_tokens_details":{"reasoning_tokens":256,"image_tokens":0}}}

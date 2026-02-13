@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block public_content %}
+<div class="login-container">
+    <div class="login-left">
+        <div class="login-form-wrapper">
+            <div class="mb-5">
+                <div class="brand-icon mb-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1>Welcome Back</h1>
+                <p class="text-secondary">Please enter your details to sign in.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-4">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i
+                                class="fa-solid fa-user text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="username" name="username"
+                            placeholder="Enter username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i
+                                class="fa-solid fa-lock text-muted"></i></span>
+                        <input type="password" class="form-control border-start-0 ps-0" id="password" name="password"
+                            placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role" class="form-label">I am a...</label>
+                    <select class="form-select" id="role" name="role" style="padding: 0.75rem;">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 justify-content-center py-3">Sign In</button>
+            </form>
+
+            <div class="mt-4 text-center">
+                <p class="text-muted text-sm">Don't have an account? Contact Admin.</p>
+                <div class="d-flex justify-content-center gap-3 mt-3">
+                    <span class="badge bg-light text-dark fw-normal border">Student: student1 / pass</span>
+                    <span class="badge bg-light text-dark fw-normal border">Admin: admin / admin123</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="login-right">
+
+        <h2>Shape Your Future Today</h2>
+        <p style="opacity: 0.9; max-width: 400px;">
+            Discover the best career paths, get AI-driven guidance, and track your academic performance with CareerPath.
+        </p>
+    </div>
+</div>
+{% endblock %}

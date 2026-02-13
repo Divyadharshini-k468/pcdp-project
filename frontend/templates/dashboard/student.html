@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-0">Student Dashboard</h2>
+        <p class="text-muted">Welcome back, {{ current_user.username }}!</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="stat-info">
+                <h3>{{ '12th' if current_user.student_profile and current_user.student_profile.standard == '12th' else
+                    '10th' }}</h3>
+                <p>Standard</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-icon" style="background-color: #dcfce7; color: #10b981;">
+                <i class="fa-solid fa-medal"></i>
+            </div>
+            <div class="stat-info">
+                <h3>85%</h3>
+                <p>Average Score</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="stat-icon" style="background-color: #fce7f3; color: #db2777;">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+                <h3>92%</h3>
+                <p>Attendance</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <div class="card h-100">
+            <div class="card-header-styled">
+                <h4>Performance Overview</h4>
+                <a href="{{ url_for('student_suggestions') }}" class="btn btn-sm btn-outline"><i
+                        class="fa-solid fa-file-contract"></i> View Full Report</a>
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center" style="min-height: 250px;">
+                <p class="text-muted">
+                    <i class="fa-solid fa-chart-column fa-2x mb-2 d-block text-center"></i>
+                    Enter marks to view detailed analytics.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header-styled">
+                <h4>Recommended Actions</h4>
+            </div>
+            <div class="d-grid gap-3">
+                <a href="{{ url_for('student_marks') }}" class="btn btn-primary justify-content-between">
+                    <span><i class="fa-solid fa-plus-circle me-2"></i> Update Marks</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="{{ url_for('student_suggestions') }}" class="btn btn-outline justify-content-between">
+                    <span><i class="fa-solid fa-robot me-2"></i> Get AI Guidance</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="{{ url_for('student_profile') }}" class="btn btn-outline justify-content-between">
+                    <span><i class="fa-solid fa-user-pen me-2"></i> Edit Profile</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

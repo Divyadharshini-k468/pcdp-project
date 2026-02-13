@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header-styled border-bottom pb-3 mb-4">
+                <div>
+                    <h3 class="mb-0">Update Marks</h3>
+                    <p class="text-muted mb-0">Enter your scores for current semester</p>
+                </div>
+                <div class="badge bg-primary fs-6">{{ standard }} Standard</div>
+            </div>
+
+            <form method="POST" action="">
+                {% if standard == '10th' %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Tamil</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="tamil" required placeholder="0-100">
+                                <span class="input-group-text bg-light">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">English</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="english" required placeholder="0-100">
+                                <span class="input-group-text bg-light">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Maths</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="maths" required placeholder="0-100">
+                                <span class="input-group-text bg-light">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Science</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="science" required placeholder="0-100">
+                                <span class="input-group-text bg-light">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="form-label">Social Science</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" name="social" required placeholder="0-100">
+                                <span class="input-group-text bg-light">/ 100</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="fa-solid fa-info-circle me-2"></i> For 11th/12th, please enter marks for your specific
+                    stream subjects. Leave others blank.
+                </div>
+                <h5 class="mb-3 text-secondary border-bottom pb-2">Science Stream</h5>
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Physics</label>
+                            <input type="number" class="form-control" name="Physics">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Chemistry</label>
+                            <input type="number" class="form-control" name="Chemistry">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Maths</label>
+                            <input type="number" class="form-control" name="Maths">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Biology / CS</label>
+                            <input type="number" class="form-control" name="Elective (Bio/CS)">
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mb-3 text-secondary border-bottom pb-2">Commerce Stream</h5>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Commerce</label>
+                            <input type="number" class="form-control" name="Commerce">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Accountancy</label>
+                            <input type="number" class="form-control" name="Accountancy">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Economics</label>
+                            <input type="number" class="form-control" name="Economics">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="form-label">Business Maths</label>
+                            <input type="number" class="form-control" name="Business Maths">
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="mt-4 pt-3 border-top text-end">
+                    <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline me-2">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-check"></i> Submit Marks
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

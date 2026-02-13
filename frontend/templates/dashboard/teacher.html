@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-0">Teacher Dashboard</h2>
+        <p class="text-muted">Overview of student performance and classroom metrics.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card stat-card h-100 cursor-pointer" onclick="window.location='{{ url_for('teacher_analytics') }}'">
+            <div class="stat-icon bg-info bg-opacity-10 text-info">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Analytics</h3>
+                <p>View detailed class reports</p>
+                <a href="{{ url_for('teacher_analytics') }}" class="btn btn-sm btn-link ps-0 mt-2">View Report <i
+                        class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card h-100">
+            <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                <i class="fa-solid fa-users-viewfinder"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Sections</h3>
+                <p>Manage class sections</p>
+                <button class="btn btn-sm btn-link ps-0 mt-2" disabled>Coming Soon</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

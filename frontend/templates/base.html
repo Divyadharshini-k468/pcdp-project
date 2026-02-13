@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerPath - Student Career System</title>
+  <!-- Bootstrap 5 for grid only mostly -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  {% if current_user.is_authenticated %}
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="brand-text">CareerPath</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('home') }}" class="nav-item {{ 'active' if request.endpoint == 'home' }}">
+          <i class="fa-solid fa-house"></i> Home
+        </a>
+
+        {% if current_user.role == 'student' %}
+        <a href="{{ url_for('student_dashboard') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'student_dashboard' }}">
+          <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <a href="{{ url_for('student_profile') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'student_profile' }}">
+          <i class="fa-solid fa-user"></i> My Profile
+        </a>
+        <a href="{{ url_for('student_marks') }}" class="nav-item {{ 'active' if request.endpoint == 'student_marks' }}">
+          <i class="fa-solid fa-marker"></i> Marks Entry
+        </a>
+        <a href="{{ url_for('student_suggestions') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'student_suggestions' }}">
+          <i class="fa-solid fa-lightbulb"></i> AI Suggestions
+        </a>
+        {% elif current_user.role == 'teacher' %}
+        <a href="{{ url_for('teacher_dashboard') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'teacher_dashboard' }}">
+          <i class="fa-solid fa-chalkboard-user"></i> Dashboard
+        </a>
+        <a href="{{ url_for('teacher_analytics') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'teacher_analytics' }}">
+          <i class="fa-solid fa-chart-pie"></i> Analytics
+        </a>
+        {% elif current_user.role == 'admin' %}
+        <a href="{{ url_for('admin_dashboard') }}"
+          class="nav-item {{ 'active' if request.endpoint == 'admin_dashboard' }}">
+          <i class="fa-solid fa-lock"></i> Admin Panel
+        </a>
+        <a href="{{ url_for('admin_users') }}" class="nav-item {{ 'active' if request.endpoint == 'admin_users' }}">
+          <i class="fa-solid fa-users"></i> Users
+        </a>
+        {% endif %}
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile mb-3">
+          <div class="avatar">
+            {{ current_user.username[0] | upper }}
+          </div>
+          <div>
+            <div style="font-weight: 600;">{{ current_user.username }}</div>
+            <div style="font-size: 0.8rem; color: var(--gray);">{{ current_user.role | capitalize }}</div>
+          </div>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline w-100 justify-content-center">
+          <i class="fa-solid fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Mobile Header -->
+      <div class="d-md-none mb-4 d-flex justify-content-between align-items-center">
+        <div class="brand-text">CareerPath</div>
+        <button class="btn btn-outline" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mb-4" role="alert">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% else %}
+  <!-- Layout for non-logged in users (Login/Landing) -->
+  {% block public_content %}{% endblock %}
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple Sidebar Toggle for Mobile
+    const toggle = document.getElementById('sidebarToggle');
+    const sidebar = document.querySelector('.sidebar');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('active');
+      });
+    }
+  </script>
+</body>
+
+</html>
